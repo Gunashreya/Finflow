@@ -105,7 +105,7 @@ export function TransactionForm({ onAdd, onClose }: TransactionFormProps) {
           <div className="space-y-2">
             <label className="text-[10px] font-bold text-lavender-400 uppercase tracking-widest">Amount</label>
             <div className="relative">
-              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-lavender-300 font-bold">$</span>
+              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-lavender-300 font-bold">₹</span>
               <input
                 type="number"
                 step="0.01"

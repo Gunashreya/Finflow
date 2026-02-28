@@ -56,7 +56,7 @@ export function BudgetManager({ transactions, budgets, onUpdate }: BudgetManager
                 <div>
                   <p className="text-sm font-medium text-gray-900">{budget.category}</p>
                   <p className="text-[10px] text-gray-400 uppercase tracking-widest">
-                    ${spent.toFixed(0)} of ${budget.amount.toFixed(0)}
+                    ₹{spent.toLocaleString('en-IN')} of ₹{budget.amount.toLocaleString('en-IN')}
                   </p>
                 </div>
                 <button 

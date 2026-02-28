@@ -85,7 +85,7 @@ export function TransactionList({ transactions, onDelete }: TransactionListProps
                           "font-black text-lg tracking-tight",
                           t.type === 'income' ? "text-emerald-600" : "text-rose-600"
                         )}>
-                          {t.type === 'income' ? '+' : '-'}${t.amount.toFixed(2)}
+                          {t.type === 'income' ? '+' : '-'}₹{t.amount.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                         </p>
                         <p className="text-[10px] text-lavender-300 font-bold uppercase tracking-tighter">
                           {format(parseISO(t.date), 'h:mm a')}

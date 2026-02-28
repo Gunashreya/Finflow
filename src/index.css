@@ -4,25 +4,24 @@
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --color-lavender-50: #f8f7ff;
-  --color-lavender-100: #f0eeff;
-  --color-lavender-200: #e0dbff;
-  --color-lavender-300: #c1b8ff;
-  --color-lavender-400: #a295ff;
-  --color-lavender-500: #8372ff;
-  --color-lavender-600: #644fff;
-  --color-lavender-700: #452cff;
-  --color-lavender-800: #2609ff;
-  --color-lavender-900: #1a06b2;
+  --color-lavender-50: #fcfaff;
+  --color-lavender-100: #f5f0ff;
+  --color-lavender-200: #e8e0ff;
+  --color-lavender-300: #d1c4ff;
+  --color-lavender-400: #b3a1ff;
+  --color-lavender-500: #8e7dff;
+  --color-lavender-600: #735eff;
+  --color-lavender-700: #5a45ff;
+  --color-lavender-800: #422eff;
+  --color-lavender-900: #2b19b2;
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--color-lavender-100);
+  background-color: var(--color-lavender-50);
   background-image: 
-    radial-gradient(at 0% 0%, rgba(131, 114, 255, 0.05) 0px, transparent 50%),
-    radial-gradient(at 100% 0%, rgba(162, 149, 255, 0.05) 0px, transparent 50%);
-  color: #2d2d3a;
+    linear-gradient(180deg, #f5f0ff 0%, #fcfaff 300px);
+  color: #1a1a2e;
   min-height: 100vh;
 }
 

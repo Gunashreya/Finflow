@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
-import { Plus, Settings2, Wallet, TrendingUp, TrendingDown, AlertTriangle, Sparkles, ChevronDown, Calendar as CalendarIcon } from 'lucide-react';
+import { Plus, Settings2, Wallet, TrendingUp, TrendingDown, AlertTriangle, Sparkles, ChevronDown, Calendar as CalendarIcon, LayoutDashboard, PieChart as ChartIcon, Target, History } from 'lucide-react';
 import { Transaction, FinanceState, Budget } from './types';
 import { TransactionForm } from './components/TransactionForm';
 import { TransactionList } from './components/TransactionList';
@@ -14,6 +14,7 @@ import { format, isSameMonth, parseISO, startOfMonth, isWithinInterval, startOfD
 const STORAGE_KEY = 'finflow_data_v2';
 
 type FilterType = 'all' | 'current' | 'specific' | 'range';
+type TabType = 'dashboard' | 'analytics' | 'budgets' | 'history';
 
 export default function App() {
   const [state, setState] = useState<FinanceState>(() => {
@@ -30,6 +31,7 @@ export default function App() {
   const [isAdding, setIsAdding] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [filter, setFilter] = useState<FilterType>('current');
+  const [activeTab, setActiveTab] = useState<TabType>('dashboard');
   const [selectedMonth, setSelectedMonth] = useState(new Date());
   const [dateRange, setDateRange] = useState({ start: '', end: '' });
 
@@ -109,13 +111,13 @@ export default function App() {
   const isLowBalance = state.balance < state.lowBalanceThreshold;
 
   return (
-    <div className="min-h-screen bg-lavender-100/50 pb-24 relative overflow-hidden">
+    <div className="min-h-screen bg-lavender-50 pb-24 relative overflow-hidden">
       {/* Decorative Glows */}
-      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-lavender-300/20 blur-[120px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-lavender-400/10 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-lavender-300/10 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-lavender-400/5 blur-[120px] rounded-full pointer-events-none" />
 
       {/* Header */}
-      <header className="max-w-6xl mx-auto px-6 pt-12 pb-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <header className="max-w-6xl mx-auto px-6 pt-12 pb-8 flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
         <div className="flex items-center space-x-3">
           <div className="w-12 h-12 bg-lavender-600 rounded-2xl flex items-center justify-center shadow-lg shadow-lavender-200">
             <Wallet className="w-7 h-7 text-white" />
@@ -127,12 +129,12 @@ export default function App() {
         </div>
 
         <div className="flex flex-wrap items-center gap-4">
-          <div className="flex items-center bg-white rounded-2xl p-1 shadow-sm border border-lavender-100">
+          <div className="flex items-center bg-white/50 backdrop-blur-md rounded-2xl p-1 shadow-sm border border-lavender-100">
             <button
               onClick={() => setFilter('current')}
               className={cn(
                 "px-4 py-2 text-[10px] font-bold uppercase tracking-widest rounded-xl transition-all",
-                filter === 'current' ? "bg-lavender-600 text-white shadow-md shadow-lavender-200" : "text-gray-400 hover:bg-lavender-50"
+                filter === 'current' ? "bg-lavender-600 text-white shadow-lg shadow-lavender-200" : "text-gray-400 hover:bg-lavender-50"
               )}
             >
               Month
@@ -141,7 +143,7 @@ export default function App() {
               onClick={() => setFilter('all')}
               className={cn(
                 "px-4 py-2 text-[10px] font-bold uppercase tracking-widest rounded-xl transition-all",
-                filter === 'all' ? "bg-lavender-600 text-white shadow-md shadow-lavender-200" : "text-gray-400 hover:bg-lavender-50"
+                filter === 'all' ? "bg-lavender-600 text-white shadow-lg shadow-lavender-200" : "text-gray-400 hover:bg-lavender-50"
               )}
             >
               All
@@ -151,7 +153,7 @@ export default function App() {
                 <button
                   className={cn(
                     "px-4 py-2 text-[10px] font-bold uppercase tracking-widest rounded-xl transition-all flex items-center space-x-1",
-                    filter === 'specific' ? "bg-lavender-600 text-white shadow-md shadow-lavender-200" : "text-gray-400 hover:bg-lavender-50"
+                    filter === 'specific' ? "bg-lavender-600 text-white shadow-lg shadow-lavender-200" : "text-gray-400 hover:bg-lavender-50"
                   )}
                 >
                   <span>{filter === 'specific' ? format(selectedMonth, 'MMM') : 'History'}</span>
@@ -205,83 +207,139 @@ export default function App() {
 
           <button 
             onClick={() => setIsSettingsOpen(true)}
-            className="p-3 bg-white hover:bg-lavender-50 rounded-2xl transition-all border border-lavender-100 shadow-sm hover:shadow-md hover:shadow-lavender-100"
+            className="p-3 bg-white/50 backdrop-blur-md hover:bg-lavender-50 rounded-2xl transition-all border border-lavender-100 shadow-sm hover:shadow-md hover:shadow-lavender-100"
           >
             <Settings2 className="w-5 h-5 text-lavender-600" />
           </button>
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-6 space-y-8">
-        {/* Top Row: Balance, AI, Budgets */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 card p-8 relative overflow-hidden flex flex-col justify-between min-h-[300px]">
-            {isLowBalance && state.transactions.length > 0 && (
-              <div className="absolute top-0 left-0 w-full h-1.5 bg-rose-500" />
-            )}
-            <div>
-              <div className="flex items-center justify-between mb-6">
-                <p className="text-xs font-bold text-lavender-400 uppercase tracking-widest">Total Balance</p>
-                {isLowBalance && state.transactions.length > 0 && (
-                  <div className="flex items-center space-x-2 text-rose-500 animate-pulse">
-                    <AlertTriangle className="w-4 h-4" />
-                    <span className="text-[10px] font-bold uppercase tracking-widest">Low Balance</span>
+      <main className="max-w-6xl mx-auto px-6 space-y-8 relative z-10">
+        {/* Navigation Tabs */}
+        <div className="flex items-center space-x-2 bg-white/30 backdrop-blur-sm p-1.5 rounded-2xl border border-lavender-100 w-fit mx-auto md:mx-0">
+          {[
+            { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+            { id: 'analytics', label: 'Analytics', icon: ChartIcon },
+            { id: 'budgets', label: 'Budgets', icon: Target },
+            { id: 'history', label: 'History', icon: History },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id as TabType)}
+              className={cn(
+                "flex items-center space-x-2 px-4 py-2.5 rounded-xl transition-all text-xs font-bold uppercase tracking-widest",
+                activeTab === tab.id 
+                  ? "bg-white text-lavender-600 shadow-sm" 
+                  : "text-lavender-400 hover:bg-white/50"
+              )}
+            >
+              <tab.icon className="w-4 h-4" />
+              <span className="hidden sm:inline">{tab.label}</span>
+            </button>
+          ))}
+        </div>
+
+        <AnimatePresence mode="wait">
+          {activeTab === 'dashboard' && (
+            <motion.div
+              key="dashboard"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              className="space-y-8"
+            >
+              <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div className="lg:col-span-7 card p-8 relative overflow-hidden flex flex-col justify-between min-h-[300px]">
+                  {isLowBalance && state.transactions.length > 0 && (
+                    <div className="absolute top-0 left-0 w-full h-1.5 bg-rose-500" />
+                  )}
+                  <div>
+                    <div className="flex items-center justify-between mb-6">
+                      <p className="text-xs font-bold text-lavender-400 uppercase tracking-widest">Total Balance</p>
+                      {isLowBalance && state.transactions.length > 0 && (
+                        <div className="flex items-center space-x-2 text-rose-500 animate-pulse">
+                          <AlertTriangle className="w-4 h-4" />
+                          <span className="text-[10px] font-bold uppercase tracking-widest">Low Balance</span>
+                        </div>
+                      )}
+                    </div>
+                    <div className="flex items-baseline space-x-3">
+                      <span className="text-3xl font-light text-lavender-300">₹</span>
+                      <h2 className="big-stat">{state.balance.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</h2>
+                    </div>
                   </div>
-                )}
-              </div>
-              <div className="flex items-baseline space-x-3">
-                <span className="text-3xl font-light text-lavender-300">$</span>
-                <h2 className="big-stat">{state.balance.toLocaleString(undefined, { minimumFractionDigits: 2 })}</h2>
-              </div>
-            </div>
-            
-            <div className="grid grid-cols-2 gap-8 mt-12 pt-8 border-t border-lavender-50">
-              <div className="space-y-1">
-                <div className="flex items-center space-x-2 text-emerald-500">
-                  <TrendingUp className="w-4 h-4" />
-                  <span className="text-[10px] font-bold uppercase tracking-widest">Income</span>
+                  
+                  <div className="grid grid-cols-2 gap-8 mt-12 pt-8 border-t border-lavender-50">
+                    <div className="space-y-1">
+                      <div className="flex items-center space-x-2 text-emerald-500">
+                        <TrendingUp className="w-4 h-4" />
+                        <span className="text-[10px] font-bold uppercase tracking-widest">Income</span>
+                      </div>
+                      <p className="text-2xl font-bold text-gray-900">₹{stats.income.toLocaleString('en-IN')}</p>
+                    </div>
+                    <div className="space-y-1">
+                      <div className="flex items-center space-x-2 text-rose-500">
+                        <TrendingDown className="w-4 h-4" />
+                        <span className="text-[10px] font-bold uppercase tracking-widest">Expenses</span>
+                      </div>
+                      <p className="text-2xl font-bold text-gray-900">₹{stats.expenses.toLocaleString('en-IN')}</p>
+                    </div>
+                  </div>
                 </div>
-                <p className="text-2xl font-bold text-gray-900">${stats.income.toLocaleString()}</p>
-              </div>
-              <div className="space-y-1">
-                <div className="flex items-center space-x-2 text-rose-500">
-                  <TrendingDown className="w-4 h-4" />
-                  <span className="text-[10px] font-bold uppercase tracking-widest">Expenses</span>
+
+                <div className="lg:col-span-5 h-full">
+                  <AIAdvisor 
+                    balance={state.balance} 
+                    transactions={filteredTransactions} 
+                    threshold={state.lowBalanceThreshold} 
+                  />
                 </div>
-                <p className="text-2xl font-bold text-gray-900">${stats.expenses.toLocaleString()}</p>
-              </div>
-            </div>
-          </div>
+              </section>
+            </motion.div>
+          )}
 
-          <div className="lg:col-span-4 h-full">
-            <AIAdvisor 
-              balance={state.balance} 
-              transactions={filteredTransactions} 
-              threshold={state.lowBalanceThreshold} 
-            />
-          </div>
+          {activeTab === 'analytics' && (
+            <motion.div
+              key="analytics"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+            >
+              <Charts transactions={filteredTransactions} />
+            </motion.div>
+          )}
 
-          <div className="lg:col-span-3 h-full">
-            <BudgetManager 
-              transactions={filteredTransactions}
-              budgets={state.budgets}
-              onUpdate={updateBudgets}
-            />
-          </div>
-        </section>
+          {activeTab === 'budgets' && (
+            <motion.div
+              key="budgets"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              className="max-w-2xl mx-auto"
+            >
+              <BudgetManager 
+                transactions={filteredTransactions}
+                budgets={state.budgets}
+                onUpdate={updateBudgets}
+              />
+            </motion.div>
+          )}
 
-        {/* Charts Section */}
-        <section>
-          <Charts transactions={filteredTransactions} />
-        </section>
-
-        {/* Transaction List */}
-        <section className="max-w-3xl">
-          <TransactionList 
-            transactions={filteredTransactions} 
-            onDelete={deleteTransaction} 
-          />
-        </section>
+          {activeTab === 'history' && (
+            <motion.div
+              key="history"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              className="max-w-3xl mx-auto"
+            >
+              <TransactionList 
+                transactions={filteredTransactions} 
+                onDelete={deleteTransaction} 
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </main>
 
       {/* Floating Action Button */}

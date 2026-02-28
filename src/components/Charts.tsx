@@ -56,7 +56,7 @@ export function Charts({ transactions }: ChartsProps) {
               axisLine={false} 
               tickLine={false} 
               tick={{ fill: '#a295ff', fontSize: 10, fontWeight: 600 }}
-              tickFormatter={(value) => `$${value}`}
+              tickFormatter={(value) => `₹${value}`}
             />
             <Tooltip 
               cursor={{ fill: '#f8f7ff' }}

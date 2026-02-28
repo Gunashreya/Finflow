@@ -1,0 +1,5 @@
+{
+  "name": "FinFlow",
+  "description": "A clean, minimal finance tracker with AI-powered spending advice and low-balance alerts.",
+  "requestFramePermissions": []
+}

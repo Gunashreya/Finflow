@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-lavender-50: #f8f7ff;
+  --color-lavender-100: #f0eeff;
+  --color-lavender-200: #e0dbff;
+  --color-lavender-300: #c1b8ff;
+  --color-lavender-400: #a295ff;
+  --color-lavender-500: #8372ff;
+  --color-lavender-600: #644fff;
+  --color-lavender-700: #452cff;
+  --color-lavender-800: #2609ff;
+  --color-lavender-900: #1a06b2;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-lavender-100);
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(131, 114, 255, 0.05) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(162, 149, 255, 0.05) 0px, transparent 50%);
+  color: #2d2d3a;
+  min-height: 100vh;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-radius: 24px;
+  box-shadow: 0 4px 20px rgba(131, 114, 255, 0.08);
+  border: 1px solid var(--color-lavender-100);
+}
+
+.big-stat {
+  font-size: 3.5rem;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  color: #1a1a2e;
+}
+
+.text-muted {
+  color: #7c7c8a;
+  font-size: 0.875rem;
+}
+
+.btn-primary {
+  background-color: var(--color-lavender-600);
+  color: white;
+  transition: all 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-lavender-700);
+  transform: translateY(-1px);
+}
